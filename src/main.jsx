@@ -14,7 +14,7 @@ import About from "./components/About/About.jsx";
 import Contact from "./components/Contact/Contact.jsx";
 import Login from "./components/Login/Login.jsx";
 import User from "./components/User/User.jsx";
-import GitHub from "./components/GitHub/GitHub.jsx";
+import GitHub, { githubInfoLoader } from "./components/GitHub/GitHub.jsx";
 
 //create a router
 const router = createBrowserRouter(
@@ -27,7 +27,8 @@ const router = createBrowserRouter(
       <Route path="user" element={<User />}>
         <Route path=":userid" element={<User />} />
       </Route>
-      <Route path="github" element={<GitHub />} />
+      <Route loader={githubInfoLoader} path="github" element={<GitHub />} />
+      <Route path="*" element={<div>Not Found</div>} />
     </Route>,
   ),
 );
